@@ -3,9 +3,9 @@ spring:
     name: aperture-backend
 
   datasource:
-    url: jdbc:postgresql://localhost:5433/aperture
-    username: aperture
-    password: aperture_dev
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5433/aperture}
+    username: ${DATABASE_USERNAME:aperture}
+    password: ${DATABASE_PASSWORD:aperture_dev}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -22,21 +22,21 @@ spring:
       max-request-size: 22MB
 
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 app:
-  frontend-url: http://localhost:5173
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
 
   jwt:
-    secret: change-this-development-secret-with-at-least-32-characters
-    expiration-minutes: 1440
+    secret: ${JWT_SECRET:change-this-development-secret-with-at-least-32-characters}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:1440}
 
   minio:
-    endpoint: http://localhost:9000
-    access-key: apertureadmin
-    secret-key: apertureadmin123
-    bucket: aperture-images
-    public-url: http://localhost:9000
+    endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+    access-key: ${MINIO_ACCESS_KEY:apertureadmin}
+    secret-key: ${MINIO_SECRET_KEY:apertureadmin123}
+    bucket: ${MINIO_BUCKET:aperture-images}
+    public-url: ${MINIO_PUBLIC_URL:http://localhost:9000}
 
 logging:
   level:
