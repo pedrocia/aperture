@@ -1,0 +1,16 @@
+package br.com.aperture.repository;
+
+import br.com.aperture.entity.UserInterest;
+import br.com.aperture.entity.UserInterestId;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.UUID;
+
+public interface UserInterestRepository
+        extends JpaRepository<UserInterest, UserInterestId> {
+
+    List<UserInterest> findByUser_Id(UUID userId);
+
+    void deleteByUser_Id(UUID userId);
+}

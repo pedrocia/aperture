@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: aperture-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/aperture
+    username: aperture
+    password: aperture_dev
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 22MB
+
+server:
+  port: 8080
+
+app:
+  frontend-url: http://localhost:5173
+
+  jwt:
+    secret: change-this-development-secret-with-at-least-32-characters
+    expiration-minutes: 1440
+
+  minio:
+    endpoint: http://localhost:9000
+    access-key: apertureadmin
+    secret-key: apertureadmin123
+    bucket: aperture-images
+    public-url: http://localhost:9000
+
+logging:
+  level:
+    br.com.aperture.service.PostLikeService: DEBUG
+    br.com.aperture.controller.PostLikeController: DEBUG

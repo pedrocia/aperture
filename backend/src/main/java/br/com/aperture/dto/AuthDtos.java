@@ -1,0 +1,3 @@
+package br.com.aperture.dto;
+import jakarta.validation.constraints.*; import java.time.Instant; import java.util.UUID;
+public final class AuthDtos { private AuthDtos(){} public record RegisterRequest(@NotBlank String name,@NotBlank @Pattern(regexp="^[a-zA-Z0-9._]{3,40}$") String username,@Email @NotBlank String email,@Size(min=6,max=72) String password){} public record LoginRequest(@Email @NotBlank String email,@NotBlank String password){} public record UserResponse(UUID id,String name,String username,String email,String avatarUrl,String bio,String location,Instant createdAt){} public record AuthResponse(String token,UserResponse user){} }

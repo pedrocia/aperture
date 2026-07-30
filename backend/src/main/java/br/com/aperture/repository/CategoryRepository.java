@@ -1,0 +1,1 @@
+package br.com.aperture.repository; import br.com.aperture.entity.Category; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface CategoryRepository extends JpaRepository<Category,Long>{ List<Category> findBySlugIn(Collection<String> slugs); }

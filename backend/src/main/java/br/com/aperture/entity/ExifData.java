@@ -1,0 +1,4 @@
+package br.com.aperture.entity;
+import jakarta.persistence.*; import lombok.*; import java.math.BigDecimal; import java.time.Instant; import java.util.UUID;
+@Entity @Table(name="exif_data") @Getter @Setter @NoArgsConstructor
+public class ExifData { @Id @Column(name="post_id") private UUID postId; @OneToOne @MapsId @JoinColumn(name="post_id") private Post post; @Column(name="camera_make") private String cameraMake; @Column(name="camera_model") private String cameraModel; @Column(name="lens_model") private String lensModel; @Column(name="f_number") private BigDecimal fNumber; private Integer iso; @Column(name="exposure_time") private BigDecimal exposureTime; @Column(name="focal_length") private BigDecimal focalLength; @Column(name="date_time_original") private Instant dateTimeOriginal; @Column(name="white_balance") private String whiteBalance; private String flash; }
