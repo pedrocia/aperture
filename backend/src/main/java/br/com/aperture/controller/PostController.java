@@ -1,7 +1,8 @@
 package br.com.aperture.controller;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+
 import br.com.aperture.dto.PostDtos.PostResponse;
 import br.com.aperture.service.PostService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -22,6 +23,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api")
 @RequiredArgsConstructor
+@SecurityRequirement(name = "bearerAuth")
 public class PostController {
 
     private final PostService service;
@@ -31,10 +33,10 @@ public class PostController {
             Authentication authentication,
             @PageableDefault(size = 12) Pageable pageable
     ) {
-         return service.feed(
-            authentication.getName(),
-            pageable
-         );
+        return service.feed(
+                authentication.getName(),
+                pageable
+        );
     }
 
     @GetMapping("/posts/{id}")
@@ -51,7 +53,11 @@ public class PostController {
             @PathVariable String username,
             @PageableDefault(size = 24) Pageable pageable
     ) {
-        return service.byUser(authentication.getName(), username, pageable);
+        return service.byUser(
+                authentication.getName(),
+                username,
+                pageable
+        );
     }
 
     @PostMapping(
