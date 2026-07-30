@@ -7,7 +7,6 @@ function Home() {
   return (
     <div className="home-container">
       <div className="home-hero">
-        <span className="hero-icon">📸</span>
         <h1>Aperture</h1>
         <p className="hero-subtitle">Enquadre sua melhor imagem.</p>
         <p className="hero-description">

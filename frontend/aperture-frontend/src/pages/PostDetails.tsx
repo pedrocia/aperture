@@ -330,16 +330,16 @@ export default function PostDetails() {
               }}
             >
               <span>
-                📷 {post.exifData.make} {post.exifData.model}
+                {post.exifData.make} {post.exifData.model}
               </span>{' '}
 
-              <span>🔍 {post.exifData.lensModel}</span>{' '}
+              <span>{post.exifData.lensModel}</span>{' '}
 
               <span>
-                📏 {post.exifData.focalLength}mm
+                {post.exifData.focalLength}mm
               </span>{' '}
 
-              <span>⚡ ISO {post.exifData.iso}</span>
+              <span>ISO {post.exifData.iso}</span>
             </div>
           )}
 

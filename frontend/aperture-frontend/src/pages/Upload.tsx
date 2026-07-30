@@ -34,7 +34,7 @@ function Upload() {
       });
       if (exif) {
         setExifData(exif);
-        console.log('📸 EXIF extraído:', exif);
+        console.log('EXIF extraído:', exif);
       }
     } catch (err) {
       console.error('Erro ao extrair EXIF:', err);
@@ -63,7 +63,7 @@ function Upload() {
 
   return (
     <div className="upload-container">
-      <h1>📤 Upload</h1>
+      <h1>Upload</h1>
       <form onSubmit={handleSubmit} className="upload-form">
         <div className="upload-area">
           {preview ? (
@@ -75,7 +75,7 @@ function Upload() {
             </div>
           ) : (
             <label className="upload-dropzone">
-              <div className="upload-icon">📸</div>
+              
               <p>Clique para selecionar uma imagem</p>
               <input type="file" accept="image/*" onChange={handleImageChange} style={{ display: 'none' }} />
             </label>
@@ -84,14 +84,14 @@ function Upload() {
 
         {exifData && (
           <div className="exif-card">
-            <h3>📊 Metadados extraídos</h3>
+            <h3>Metadados extraídos</h3>
             <div className="exif-grid">
-              {exifData.Make && <span>📷 {exifData.Make} {exifData.Model}</span>}
-              {exifData.LensModel && <span>🔍 {exifData.LensModel}</span>}
-              {exifData.FNumber && <span>🔘 f/{exifData.FNumber}</span>}
-              {exifData.ISO && <span>⚡ ISO {exifData.ISO}</span>}
-              {exifData.ExposureTime && <span>⏱️ {Helpers.formatExposureTime(exifData.ExposureTime)}</span>}
-              {exifData.FocalLength && <span>📏 {exifData.FocalLength}mm</span>}
+              {exifData.Make && <span> {exifData.Make} {exifData.Model}</span>}
+              {exifData.LensModel && <span> {exifData.LensModel}</span>}
+              {exifData.FNumber && <span> f/{exifData.FNumber}</span>}
+              {exifData.ISO && <span> ISO {exifData.ISO}</span>}
+              {exifData.ExposureTime && <span> {Helpers.formatExposureTime(exifData.ExposureTime)}</span>}
+              {exifData.FocalLength && <span> {exifData.FocalLength}mm</span>}
             </div>
           </div>
         )}
@@ -109,7 +109,7 @@ function Upload() {
         {error && <p className="error-msg">{error}</p>}
 
         <button type="submit" className="btn-primary" disabled={loading || !image}>
-          {loading ? 'Publicando...' : '📤 Publicar'}
+          {loading ? 'Publicando...' : 'Publicar'}
         </button>
       </form>
     </div>

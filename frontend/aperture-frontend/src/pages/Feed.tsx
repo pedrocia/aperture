@@ -143,7 +143,7 @@ await loadFeed();
 
   return (
     <div style={{ maxWidth: 760, margin: '0 auto' }}>
-      <h1>📸 Feed</h1>
+      <h1>Feed</h1>
 
       <section
         style={{
