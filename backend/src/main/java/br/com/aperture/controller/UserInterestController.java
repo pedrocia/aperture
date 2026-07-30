@@ -1,5 +1,5 @@
 package br.com.aperture.controller;
-
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import br.com.aperture.dto.UpdateInterestsRequest;
 import br.com.aperture.service.UserInterestService;
 import jakarta.validation.Valid;
