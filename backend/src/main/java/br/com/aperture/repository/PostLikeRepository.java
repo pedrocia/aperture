@@ -9,20 +9,35 @@ import org.springframework.data.repository.query.Param;
 
 import java.util.UUID;
 
-public interface PostLikeRepository extends JpaRepository<PostLike, PostLikeId> {
+public interface PostLikeRepository
+        extends JpaRepository<PostLike, PostLikeId> {
 
     long countByPostId(UUID postId);
 
-    boolean existsByUserIdAndPostId(UUID userId, UUID postId);
+    boolean existsByUserIdAndPostId(
+            UUID userId,
+            UUID postId
+    );
 
-    void deleteByUserIdAndPostId(UUID userId, UUID postId);
+    void deleteByUserIdAndPostId(
+            UUID userId,
+            UUID postId
+    );
 
     @Modifying
     @Query(
             value = """
-                        INSERT INTO post_likes (id, user_id, post_id, created_at)
-                        VALUES (gen_random_uuid(), :userId, :postId, now())
-                        ON CONFLICT (user_id, post_id) DO NOTHING
+                    INSERT INTO post_likes (
+                        user_id,
+                        post_id,
+                        created_at
+                    )
+                    VALUES (
+                        :userId,
+                        :postId,
+                        now()
+                    )
+                    ON CONFLICT (user_id, post_id) DO NOTHING
                     """,
             nativeQuery = true
     )
